@@ -1,0 +1,111 @@
+@import "reset";
+
+@mixin flex-center($x: center, $y: center) {
+  display: flex;
+  justify-content: $x;
+  align-items: $y;
+}
+
+%message-shared {
+  border: 1px solid #ccc;
+  padding: 10px;
+  color: #333;
+}
+
+%equal-heights {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+$main-color: rgb(61, 61, 202);
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: $main-color;
+  background: {
+    image: url("");
+    position: right;
+    size: 50%;
+  }
+}
+
+#main-div {
+  background-color: $main-color;
+  a {
+    color: red;
+    &:hover {
+      color: green;
+    }
+  }
+}
+
+.box1 {
+//   @include box-shadow(2px, 4px, 8px, rgba(0, 0, 0, 0.2));
+}
+.box2 {
+  @include flex-center();
+}
+.box3 {
+//   @include otstup(40px);
+}
+
+.message {
+  @extend %message-shared;
+}
+
+.success {
+  @extend %message-shared;
+  border-color: green;
+}
+
+.error {
+  @extend %message-shared;
+  border-color: red;
+
+  body .firefox & {
+    color: blue;
+  }
+}
+
+.my-cool {
+  &-first {
+    color: red;
+  }
+  &-second {
+    color: rgb(122, 89, 89);
+  }
+  &-third {
+    color: rgb(154, 32, 32);
+  }
+  &-fourth {
+    color: rgb(5, 130, 63);
+  }
+}
+
+#main {
+  color: green;
+  &-sidebar {
+    color: red;
+  }
+}
+
+p {
+    @if 1 + 2 == 3 {
+        color: red;
+    }
+
+    @if 10 < 5 {
+        background-color: blue;
+    } @else if 5 < 15 {
+        background-color: green;
+    } @else {
+        background-color: red;
+    }
+}
+
+
+@for $i from 1 through 5 {
+    h#{$i} {
+        color: red;
+    }
+}
